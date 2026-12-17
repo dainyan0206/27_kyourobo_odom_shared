@@ -35,7 +35,7 @@ inline void put16(uint8_t* d, int32_t v)
     d[1] = static_cast<uint8_t>(u);
 }
 inline int16_t get16(const uint8_t* d) { return static_cast<int16_t>((d[0] << 8) | d[1]); }
-
+// 16bitの累積値は折り返すので、差は必ずこの関数で求める
 inline void putCount(uint8_t* d, int64_t c)
 {
     const uint16_t u = static_cast<uint16_t>(static_cast<uint64_t>(c));
