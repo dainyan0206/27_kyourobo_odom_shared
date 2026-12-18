@@ -4,7 +4,6 @@
 
 namespace link {
 constexpr int CAN1_BAUD = 500000;
-constexpr uint32_t ID_WHEELS = 0x100;  // F767->F446: count x3 (下位16bitの累積値), seq, 0
 constexpr uint32_t ID_RESET  = 0x101;  // F767->F446: x[mm], y[mm], yaw[mrad], 0xA5, 0
 constexpr uint32_t ID_POSE   = 0x200;  // F446->F767: x[mm], y[mm], yaw[mrad], flags, seq
 constexpr uint32_t ID_VEL    = 0x201;  // F446->F767: vx[mm/s], vy[mm/s], wz[mrad/s], flags, seq (機体座標)
@@ -13,8 +12,6 @@ constexpr uint8_t RESET_MAGIC = 0xA5;
 
 enum Flag : uint8_t {
     IMU_OK = 1,         // 0ならyawは駆動輪から推定
-    WHEELS_OK = 2,      // 駆動輪カウントを受信中
-    SLIP = 4,           // 中央エンコーダと駆動輪/IMUが食い違う
     ORIGIN_SET = 8,     // 起動後に原点リセットを受けた
     CALIBRATED = 16,    // F446の寸法設定が確認済み
     OUT_OF_FIELD = 32   // 推定位置がフィールド外 (オドメトリのずれ)
